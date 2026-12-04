@@ -15,7 +15,7 @@ def list_models():
 
 
 def submit_image_keyframe(prompt: str, model_code: str = "model-102055135080873991"):
-    """¥0.02/image 1K keyframe with deterministic Idempotency-Key retry protection."""
+    """¥0.05/image 1K keyframe with deterministic Idempotency-Key retry protection."""
     idem_key = f"kf-{uuid.uuid4()}"
     r = requests.post(
         f"{BASE_URL}/images/generations",

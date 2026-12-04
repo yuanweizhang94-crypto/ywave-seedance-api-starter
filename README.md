@@ -2,7 +2,7 @@
 
 [![API Docs](https://img.shields.io/badge/API%20Docs-No%20Login%20Required-blue)](https://yw.ljvideo.cn/api-docs?utm_source=github&utm_medium=readme&utm_campaign=ywave_starter)
 [![Developer Console](https://img.shields.io/badge/Console-yw.ljvideo.cn%2Fdeveloper-green)](https://yw.ljvideo.cn/developer?utm_source=github&utm_medium=readme&utm_campaign=ywave_starter)
-[![Live Pricing](https://img.shields.io/badge/Seedance%202.5-from%20%C2%A50.18%2Fs-orange)](https://yw.ljvideo.cn/models?utm_source=github&utm_medium=readme&utm_campaign=ywave_starter)
+[![Live Pricing](https://img.shields.io/badge/Seedance%202.5-from%20%C2%A50.24%2Fs-orange)](https://yw.ljvideo.cn/models?utm_source=github&utm_medium=readme&utm_campaign=ywave_starter)
 
 Production-ready starter kit & integration templates for calling **Seedance 2.5**, **Seedance 2.0**, **Alibaba Wan 3.0**, **MiniMax-H3**, and **9-reference-image keyframe generation** via [**YWave (`yw.ljvideo.cn`)**](https://yw.ljvideo.cn/?utm_source=github&utm_medium=readme&utm_campaign=ywave_starter) — supporting **3 protocols with a single API Key**, **domestic + overseas acceleration domains**, **`Idempotency-Key` retry protection**, and **pay-as-you-go billing from ¥10 (~$1.40 USD)**.
 
@@ -30,13 +30,13 @@ Production-ready starter kit & integration templates for calling **Seedance 2.5*
 
 | Model Route | Billing Mode | Verified Rate | Multimodal & Spec Highlights |
 | :--- | :--- | :--- | :--- |
-| **Seedance 2.5 Full-Spec Per-Second** | Per second | **480P ¥0.18/s · 720P ¥0.25/s** | Up to 30 ref images + 10 ref videos + 10 ref audios (10s 720P = ¥2.50) |
-| **Seedance 2.5 Full-Modal Promo** | Per run | **720P ¥3.50/run** | 30 ref images + 10 ref videos + 10 ref audios |
+| **Seedance 2.5 Full-Spec Per-Second** | Per second | **480P ¥0.24/s · 720P ¥0.33/s** | Up to 30 ref images + 10 ref videos + 10 ref audios (10s 720P = ¥3.30) |
+| **Seedance 2.5 Full-Modal Promo** | Per run | **720P ¥5.60/run** | 30 ref images + 10 ref videos + 10 ref audios |
 | **Seedance 2.5 Official Relay (官渠不卡脸)** | Per M tokens (9.5折) | 39.90 (w/ ref video) / 66.50 (no ref) | 16 imgs + 10 vids + 10 audios + **First/Last Frame** + **1080P** |
-| **Seedance 2.0 Fast / Mini** | Per run | **720P ¥0.70–¥1.20/run** | 9 ref images; ultra-fast draft/storyboard testing |
-| **MiniMax-H3 Promo** | Per run | **768P/720P ¥0.40/run** | 8 ref images + 3 ref videos + 3 ref audios |
+| **Seedance 2.0 Fast / Mini** | Per run | **720P ¥0.88–¥1.68/run** | 9 ref images; ultra-fast draft/storyboard testing |
+| **MiniMax-H3 Promo** | Per run | **768P/720P ¥0.65/run** | 8 ref images + 3 ref videos + 3 ref audios |
 | **Alibaba Wan 3.0 Official Relay (万相 3.0)** | Per second (7折) | **480P ¥0.21/s · 720P ¥0.42/s** | 10 imgs + 5 vids + 5 audios + **First/Last Frame** |
-| **LJ image2.6 fast (Keyframes)** | Per image | **1K ¥0.02/image** | Up to 9 ref images for character-consistent storyboards |
+| **LJ image2.6 fast (Keyframes)** | Per image | **1K ¥0.05/image** | Up to 9 ref images for character-consistent storyboards |
 
 *Always query `GET /models` or check [yw.ljvideo.cn/models](https://yw.ljvideo.cn/models?utm_source=github&utm_medium=readme&utm_campaign=ywave_starter) for real-time catalog availability and rates.*
 
