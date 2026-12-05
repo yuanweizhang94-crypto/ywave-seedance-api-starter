@@ -1,0 +1,127 @@
+{
+  "name": "YWave Seedance 2.5 / Wan 3.0 Async Video API Workflow (With Idempotency & Polling Loop)",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://yw.ljvideo.cn/api/open/v1/models",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.YWAVE_API_KEY }}"
+            }
+          ]
+        }
+      },
+      "id": "node-list-models",
+      "name": "1. Fetch Live Models",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://yw.ljvideo.cn/api/open/v1/videos/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.YWAVE_API_KEY }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "=n8n-{{ $execution.id }}-shot1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"{{ $json.data[0].id }}\",\n  \"prompt\": \"Slow dolly-in shot of a ceramic coffee mug on a sunlit wooden counter, natural morning steam, commercial lighting\",\n  \"duration\": 5,\n  \"resolution\": \"720p\",\n  \"aspect_ratio\": \"16:9\",\n  \"media\": []\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-submit-task",
+      "name": "2. Submit Video Task (Idempotent)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "node-wait",
+      "name": "3. Wait 15s (Avoid Burned Executions)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://yw.ljvideo.cn/api/open/v1/runs/{{ $('2. Submit Video Task (Idempotent)').item.json.data.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.YWAVE_API_KEY }}"
+            }
+          ]
+        }
+      },
+      "id": "node-poll-status",
+      "name": "4. Poll /runs/{id}",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.data.status }}",
+              "operation": "equals",
+              "value2": "SUCCESS"
+            }
+          ]
+        }
+      },
+      "id": "node-if-done",
+      "name": "5. Is SUCCESS?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1140, 300]
+    }
+  ],
+  "connections": {
+    "1. Fetch Live Models": {
+      "main": [[{ "node": "2. Submit Video Task (Idempotent)", "type": "main", "index": 0 }]]
+    },
+    "2. Submit Video Task (Idempotent)": {
+      "main": [[{ "node": "3. Wait 15s (Avoid Burned Executions)", "type": "main", "index": 0 }]]
+    },
+    "3. Wait 15s (Avoid Burned Executions)": {
+      "main": [[{ "node": "4. Poll /runs/{id}", "type": "main", "index": 0 }]]
+    },
+    "4. Poll /runs/{id}": {
+      "main": [[{ "node": "5. Is SUCCESS?", "type": "main", "index": 0 }]]
+    },
+    "5. Is SUCCESS?": {
+      "main": [
+        [],
+        [{ "node": "3. Wait 15s (Avoid Burned Executions)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
