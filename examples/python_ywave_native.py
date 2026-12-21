@@ -1,26 +1,44 @@
-"""YWave Native Open API example: list models, submit with Idempotency-Key, poll & persist."""
+"""YWave Native Open API example: Seedance 2.6 Flash, HappyWan, LJ image2.6, Idempotency-Key & polling."""
+from __future__ import annotations
+
 import os
+import sys
 import time
 import uuid
 import requests
 
 BASE_URL = os.getenv("YWAVE_BASE_URL", "https://yw.ljvideo.cn/api/open/v1")
-API_KEY = os.environ["YWAVE_API_KEY"]
+
+# Verified live public model IDs (2026-12-21):
+SEEDANCE_26_FLASH_SEC = "model-392400771926196214"     # 720P ¥0.115/s (4–30s)
+SEEDANCE_26_FLASH_RUN = "model-392334768842175204"     # 720P ¥2.875/run (best at 25–30s)
+SEEDANCE_26_SUPER_RUN = "model-1797839494588339"       # 720P ¥5.175/run (5–30s, best Flagship 16–30s)
+HAPPYWAN_SPECIAL_SEC = "model-388373234946412546"      # 10–45s: 480P ¥0.092/s, 720P ¥0.161/s, 1080P ¥0.2875/s
+PIXVERSE_V7_SPECIAL = "model-1797423901545409"         # 10–60s: 480P ¥0.115/s, 720P ¥0.207/s, 1080P ¥0.345/s
+KLING_45 = "model-390902319505469232"                  # 10–45s: 480P ¥0.184/s, 1080P ¥0.6325/s
+LJ_IMAGE_26 = "model-1793885493943591"                 # 1K ¥0.05, 2K ¥0.075, 4K ¥0.125
+
+
+def _api_key() -> str:
+    key = os.getenv("YWAVE_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("Set YWAVE_API_KEY first (create at https://yw.ljvideo.cn/developer)")
+    return key
 
 
 def list_models():
-    r = requests.get(f"{BASE_URL}/models", headers={"X-API-Key": API_KEY}, timeout=15)
+    r = requests.get(f"{BASE_URL}/models", headers={"X-API-Key": _api_key()}, timeout=15)
     r.raise_for_status()
     return r.json()
 
 
-def submit_image_keyframe(prompt: str, model_code: str = "model-102055135080873991"):
-    """¥0.05/image 1K keyframe with deterministic Idempotency-Key retry protection."""
+def submit_image_keyframe(prompt: str, model_code: str = LJ_IMAGE_26):
+    """LJ image2.6 1K keyframe (¥0.05/image) with deterministic Idempotency-Key retry protection."""
     idem_key = f"kf-{uuid.uuid4()}"
     r = requests.post(
         f"{BASE_URL}/images/generations",
         headers={
-            "X-API-Key": API_KEY,
+            "X-API-Key": _api_key(),
             "Idempotency-Key": idem_key,
             "Content-Type": "application/json",
         },
@@ -38,12 +56,49 @@ def submit_image_keyframe(prompt: str, model_code: str = "model-1020551350808739
     return r.json()["data"]["id"]
 
 
+def submit_video_generation(
+    prompt: str,
+    model_code: str = SEEDANCE_26_FLASH_SEC,
+    duration: int = 10,
+    resolution: str = "720p",
+    aspect_ratio: str = "16:9",
+    media: list | None = None,
+    idempotency_key: str | None = None,
+):
+    """Submit an async video generation job via Native Open API (/api/open/v1).
+
+    Defaults to Seedance 2.6 Flash Per-Second (model-392400771926196214, ¥0.115/s).
+    For 25–30s Flash clips, switch to SEEDANCE_26_FLASH_RUN (¥2.875/run).
+    For 10–45s single shots, switch to HAPPYWAN_SPECIAL_SEC (model-388373234946412546).
+    """
+    idem_key = idempotency_key or f"vid-{uuid.uuid4()}"
+    r = requests.post(
+        f"{BASE_URL}/videos/generations",
+        headers={
+            "X-API-Key": _api_key(),
+            "Idempotency-Key": idem_key,
+            "Content-Type": "application/json",
+        },
+        json={
+            "model": model_code,
+            "prompt": prompt,
+            "duration": duration,
+            "resolution": resolution,
+            "aspect_ratio": aspect_ratio,
+            "media": media or [],
+        },
+        timeout=30,
+    )
+    r.raise_for_status()
+    return r.json()["data"]["id"]
+
+
 def poll_until_done(run_id: str, interval_sec: int = 4, max_wait_sec: int = 300):
     deadline = time.time() + max_wait_sec
     while time.time() < deadline:
         r = requests.get(
             f"{BASE_URL}/runs/{run_id}",
-            headers={"X-API-Key": API_KEY},
+            headers={"X-API-Key": _api_key()},
             timeout=15,
         )
         r.raise_for_status()
@@ -59,5 +114,14 @@ def poll_until_done(run_id: str, interval_sec: int = 4, max_wait_sec: int = 300)
 
 
 if __name__ == "__main__":
+    if "--dry-run" in sys.argv:
+        print("DRY RUN — Native Open API Base:", BASE_URL)
+        print("Seedance 2.6 Flash (per-s):", SEEDANCE_26_FLASH_SEC)
+        print("Seedance 2.6 Flash (per-run):", SEEDANCE_26_FLASH_RUN)
+        print("HappyWan Special (10-45s):", HAPPYWAN_SPECIAL_SEC)
+        print("PixVerse V7 Special (10-60s):", PIXVERSE_V7_SPECIAL)
+        print("Kling 4.5 (10-45s):", KLING_45)
+        print("LJ image2.6:", LJ_IMAGE_26)
+        sys.exit(0)
     catalog = list_models()
     print("Enabled models count:", len(catalog.get("data", [])))

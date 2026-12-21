@@ -86,7 +86,8 @@ def poll_and_persist(run_id: str, timeout_sec: int = 300) -> list[str]:
 if __name__ == "__main__":
     active = discover_active_models()
     print(f"Discovered {len(active)} live models at {NATIVE_BASE}/models")
-    # Inspect the returned model codes before setting priority routes (Seedance 2.5 official -> Wan 3.0 official):
+    # Inspect the returned model codes before setting priority routes
+    # (e.g. Seedance 2.6 Flash model-392400771926196214 -> HappyWan model-388373234946412546 -> Seedance 2.5 model-380066518676792496):
     print("Sample IDs:", [m.get("id") or m.get("code") for m in active[:8]])
     job = f"flf-{uuid.uuid4().hex[:8]}"
     print(f"Template ready for job {job} (set public HTTPS keyframe URLs before submitting).")
