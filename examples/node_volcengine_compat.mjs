@@ -15,16 +15,18 @@ const VOLC_TASK_PATH = process.env.YWAVE_VOLC_TASK_PATH || "/contents/generation
 const NEWAPI_VIDEO_PATH = process.env.YWAVE_NEWAPI_VIDEO_PATH || "/videos/generations";
 const KEY = process.env.YWAVE_API_KEY?.trim();
 
-// Verified live public model IDs (2026-12-21):
+// Verified live public model IDs (2026-12-23):
 export const MODELS = {
-  seedance26FlashPerSec: "model-392400771926196214", // 720P ¥0.115/s (4–30s)
-  seedance26FlashPerRun: "model-392334768842175204", // 720P ¥2.875/run (best 25–30s)
-  seedance26SuperRun: "model-1797839494588339",      // 720P ¥5.175/run (5–30s)
+  seedance26FlashPerSec: "model-392400771926196214", // 720P ¥0.115/s (4–30s, ref video same price)
+  seedance26FlashPerRun: "model-392334768842175204", // 720P ¥2.875/run (>=25s breakeven, no ref)
+  seedance26SuperRun: "model-1797839494588339",      // 720P ¥5.175/run (5–30s, 30 ref imgs + 10 ref vids + 10 ref audios)
   happyWanSpecialPerSec: "model-388373234946412546", // 10–45s: 480P ¥0.092 / 720P ¥0.161 / 1080P ¥0.2875
   happyWanPerRun: "model-391156574416556714",        // 5–45s no ref: 480P ¥3.45 / 720P ¥5.175
-  pixverseV7Special: "model-1797423901545409",       // 10–60s: 480P ¥0.115 / 720P ¥0.207 / 1080P ¥0.345
-  kling45: "model-390902319505469232",               // 10–45s: 480P ¥0.184 / 1080P ¥0.6325
-  magicMJ: "model-389365808612900864",               // 1K 4-grid ¥0.575 / 2K 4-grid ¥0.92
+  pixverseV7Special: "model-1797423901545409",       // 10–60s: 480P ¥0.115 / 720P ¥0.207 / 1080P ¥0.345 (~62% off ~¥0.90/s)
+  kling45: "model-390902319505469232",               // 10–45s: 480P draft ¥0.184 -> 1080P ¥0.6325
+  banana3: "model-1796815661017002",                 // 香蕉 3: 1K ¥0.345 / 2K ¥0.46 / 4K ¥0.69 (up to 9 ref imgs)
+  magicMJ: "model-389365808612900864",               // 1K 4-grid ¥0.575 / 2K 4-grid ¥0.92 (verify live status)
+  ljImage26: "model-1793885493943591",               // 1K ¥0.05 / 2K ¥0.075 / 4K ¥0.125
 };
 
 export function buildSeedance26VolcPayload(prompt) {

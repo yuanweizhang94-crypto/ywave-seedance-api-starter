@@ -9,13 +9,14 @@ import requests
 
 BASE_URL = os.getenv("YWAVE_BASE_URL", "https://yw.ljvideo.cn/api/open/v1")
 
-# Verified live public model IDs (2026-12-21):
-SEEDANCE_26_FLASH_SEC = "model-392400771926196214"     # 720P ¥0.115/s (4–30s)
-SEEDANCE_26_FLASH_RUN = "model-392334768842175204"     # 720P ¥2.875/run (best at 25–30s)
-SEEDANCE_26_SUPER_RUN = "model-1797839494588339"       # 720P ¥5.175/run (5–30s, best Flagship 16–30s)
+# Verified live public model IDs (2026-12-23):
+SEEDANCE_26_FLASH_SEC = "model-392400771926196214"     # 720P ¥0.115/s (4–30s, ref video same price)
+SEEDANCE_26_FLASH_RUN = "model-392334768842175204"     # 720P ¥2.875/run (>=25s breakeven, no ref video)
+SEEDANCE_26_SUPER_RUN = "model-1797839494588339"       # 720P ¥5.175/run (5–30s, 30 ref imgs + 10 ref vids + 10 ref audios)
 HAPPYWAN_SPECIAL_SEC = "model-388373234946412546"      # 10–45s: 480P ¥0.092/s, 720P ¥0.161/s, 1080P ¥0.2875/s
-PIXVERSE_V7_SPECIAL = "model-1797423901545409"         # 10–60s: 480P ¥0.115/s, 720P ¥0.207/s, 1080P ¥0.345/s
-KLING_45 = "model-390902319505469232"                  # 10–45s: 480P ¥0.184/s, 1080P ¥0.6325/s
+PIXVERSE_V7_SPECIAL = "model-1797423901545409"         # 10–60s: 480P ¥0.115/s, 720P ¥0.207/s, 1080P ¥0.345/s (~62% off ~¥0.90/s)
+KLING_45 = "model-390902319505469232"                  # 10–45s: 480P draft ¥0.184/s -> 1080P ¥0.6325/s
+BANANA_3 = "model-1796815661017002"                  # 香蕉 3: 1K ¥0.345, 2K ¥0.46, 4K ¥0.69 (up to 9 ref imgs)
 LJ_IMAGE_26 = "model-1793885493943591"                 # 1K ¥0.05, 2K ¥0.075, 4K ¥0.125
 
 
