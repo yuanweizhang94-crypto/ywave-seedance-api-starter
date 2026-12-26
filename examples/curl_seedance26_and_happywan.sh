@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# YWave cURL quickstart (2026-12-23):
-#   - Seedance 2.6 Flash      (model-392400771926196214, ¥0.115/s)   via /api/compat/v3
-#   - Seedance 2.6 Super Deal (model-1797839494588339, ¥5.175/run, 30 ref imgs + 10 ref vids)
-#   - HappyWan Special        (model-388373234946412546, 10-45s)     via /api/compat/v1
-#   - PixVerse V7             (model-1797423901545409, 10-60s, 1080P ¥0.345/s ~62% off)
-#   - Kling 4.5               (model-390902319505469232, 480P draft ¥0.184/s -> 1080P ¥0.6325/s)
-#   - Banana 3 (香蕉 3)       (model-1796815661017002, 1K ¥0.345 / 2K ¥0.46 / 4K ¥0.69)
+# YWave cURL quickstart (2026-12-26):
+#   - Seedance 2.6 Flash      (model-392400771926196214, 720P 0.12 cr/s ≈ $0.023/s)
+#   - Seedance 2.6 Full Saver (model-1797839494588339, 5.00 cr/run ≈ $0.032/s @ 30s, 30 ref imgs + 10 ref vids)
+#   - Meta Muse Video 2       (model-394873088030400010, 720P 4-30s Native Synced Audio — flat 1.90 cr / ~$0.37)
+#   - HappyWan Special        (model-388373234946412546, 10-45s, 480P 0.12 / 720P 0.18 / 1080P 0.30 cr/s)
+#   - PixVerse V7             (model-1797423901545409, 10-60s, 1080P 0.345 cr/s ~62% off)
+#   - Kling 4.5               (model-390902319505469232, 480P draft 0.184/s -> 1080P 0.6325/s)
 #
-# Overseas servers: swap https://yw.ljvideo.cn -> https://api.lingjingcz.com
-# Verify exact task paths & optional fields at https://yw.ljvideo.cn/api-docs
+# Overseas / Global servers: use English White-Label REST Gateway https://studio.imzyw.com/api/open/v1
+# Domestic China servers:    https://yw.ljvideo.cn (/api/open/v1, /api/compat/v1, /api/compat/v3)
 #
 # Safe by default: prints commands without spending credits.
 # Run with YWAVE_EXECUTE=1 YWAVE_API_KEY=... to send live requests.

@@ -17,19 +17,20 @@ import uuid
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-# Switch domain to https://api.lingjingcz.com for overseas servers (same API key).
+# Overseas / Global servers: use https://studio.imzyw.com/api/open/v1 (see python_ywave_native.py, same API key).
 VOLC_BASE = os.getenv("YWAVE_VOLC_BASE", "https://yw.ljvideo.cn/api/compat/v3")
 NEWAPI_BASE = os.getenv("YWAVE_NEWAPI_BASE", "https://yw.ljvideo.cn/api/compat/v1")
 VOLC_TASK_PATH = os.getenv("YWAVE_VOLC_TASK_PATH", "/contents/generations/tasks")
 NEWAPI_VIDEO_PATH = os.getenv("YWAVE_NEWAPI_VIDEO_PATH", "/videos/generations")
 
-# Verified live public model IDs (2026-12-23):
-SEEDANCE_26_FLASH = "model-392400771926196214"   # 720P ¥0.115/s (4–30s; same w/ ref video)
-SEEDANCE_26_SUPER = "model-1797839494588339"     # 720P ¥5.175/run (5–30s; 30 ref imgs + 10 ref vids + 10 ref audios)
-HAPPYWAN_SPECIAL = "model-388373234946412546"    # 10–45s: 480P ¥0.092 / 720P ¥0.161 / 1080P ¥0.2875
-PIXVERSE_V7 = "model-1797423901545409"           # 10–60s: 480P ¥0.115 / 720P ¥0.207 / 1080P ¥0.345
-KLING_45 = "model-390902319505469232"              # 10–45s: 480P draft ¥0.184 -> 1080P ¥0.6325
-BANANA_3 = "model-1796815661017002"              # 香蕉 3: 1K ¥0.345 / 2K ¥0.46 / 4K ¥0.69
+# Verified live public model IDs (2026-12-26):
+SEEDANCE_26_FLASH = "model-392400771926196214"   # 720P 0.12 cr/s (~$0.023/s, 4–30s; ref video same price)
+SEEDANCE_26_SUPER = "model-1797839494588339"     # 720P 5.00 cr/run (~$0.032/s @ 30s; 30 ref imgs + 10 ref vids + 10 ref audios)
+META_MUSE_VIDEO_2 = "model-394873088030400010"   # 720P 4–30s Native Synced Audio — flat 1.90 cr (~$0.37)
+HAPPYWAN_SPECIAL = "model-388373234946412546"    # 10–45s: 480P 0.12 / 720P 0.18 / 1080P 0.30 cr/s
+PIXVERSE_V7 = "model-1797423901545409"           # 10–60s: 480P 0.115 / 720P 0.207 / 1080P 0.345 cr/s
+KLING_45 = "model-390902319505469232"            # 10–45s: 480P draft 0.184 -> 1080P 0.6325 cr/s
+BANANA_3 = "model-1796815661017002"              # 香蕉 3: 1K 0.345 / 2K 0.46 / 4K 0.69 cr
 
 
 def build_seedance26_request(prompt: str) -> tuple[str, dict]:

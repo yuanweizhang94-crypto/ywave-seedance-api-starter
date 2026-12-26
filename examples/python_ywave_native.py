@@ -7,17 +7,19 @@ import time
 import uuid
 import requests
 
-BASE_URL = os.getenv("YWAVE_BASE_URL", "https://yw.ljvideo.cn/api/open/v1")
+# Defaults to Global English White-Label Gateway; set YWAVE_BASE_URL=https://yw.ljvideo.cn/api/open/v1 in mainland China.
+BASE_URL = os.getenv("YWAVE_BASE_URL", "https://studio.imzyw.com/api/open/v1")
 
-# Verified live public model IDs (2026-12-23):
-SEEDANCE_26_FLASH_SEC = "model-392400771926196214"     # 720P ¥0.115/s (4–30s, ref video same price)
-SEEDANCE_26_FLASH_RUN = "model-392334768842175204"     # 720P ¥2.875/run (>=25s breakeven, no ref video)
-SEEDANCE_26_SUPER_RUN = "model-1797839494588339"       # 720P ¥5.175/run (5–30s, 30 ref imgs + 10 ref vids + 10 ref audios)
-HAPPYWAN_SPECIAL_SEC = "model-388373234946412546"      # 10–45s: 480P ¥0.092/s, 720P ¥0.161/s, 1080P ¥0.2875/s
-PIXVERSE_V7_SPECIAL = "model-1797423901545409"         # 10–60s: 480P ¥0.115/s, 720P ¥0.207/s, 1080P ¥0.345/s (~62% off ~¥0.90/s)
-KLING_45 = "model-390902319505469232"                  # 10–45s: 480P draft ¥0.184/s -> 1080P ¥0.6325/s
-BANANA_3 = "model-1796815661017002"                  # 香蕉 3: 1K ¥0.345, 2K ¥0.46, 4K ¥0.69 (up to 9 ref imgs)
-LJ_IMAGE_26 = "model-1793885493943591"                 # 1K ¥0.05, 2K ¥0.075, 4K ¥0.125
+# Verified live public model IDs (2026-12-26):
+SEEDANCE_26_FLASH_SEC = "model-392400771926196214"     # 720P 0.12 cr/s (~$0.023/s) & 480P 0.10 cr/s (4–30s, ref video same)
+SEEDANCE_26_FLASH_RUN = "model-392334768842175204"     # 720P 3.00 cr/run (>=25s breakeven) & 480P 1.90 cr/run (>=19s, no ref)
+SEEDANCE_26_SUPER_RUN = "model-1797839494588339"       # 720P 5.00 cr/run (~$0.032/s @ 30s, 30 ref imgs + 10 ref vids + 10 ref audios)
+META_MUSE_VIDEO_2 = "model-394873088030400010"         # 720P 4–30s Native Synced Audio — flat 1.90 cr (¥1.90 / ~$0.37)
+HAPPYWAN_SPECIAL_SEC = "model-388373234946412546"      # 10–45s: 480P 0.12/s, 720P 0.18/s, 1080P 0.30/s
+PIXVERSE_V7_SPECIAL = "model-1797423901545409"         # 10–60s: 480P 0.115/s, 720P 0.207/s, 1080P 0.345/s (~62% off)
+KLING_45 = "model-390902319505469232"                  # 10–45s: 480P draft 0.184/s -> 1080P 0.6325/s
+BANANA_3 = "model-1796815661017002"                    # 香蕉 3: 1K 0.345, 2K 0.46, 4K 0.69 (up to 9 ref imgs)
+LJ_IMAGE_26 = "model-1793885493943591"                 # 1K 0.04, 2K 0.06, 4K 0.10
 
 
 def _api_key() -> str:
@@ -119,6 +121,8 @@ if __name__ == "__main__":
         print("DRY RUN — Native Open API Base:", BASE_URL)
         print("Seedance 2.6 Flash (per-s):", SEEDANCE_26_FLASH_SEC)
         print("Seedance 2.6 Flash (per-run):", SEEDANCE_26_FLASH_RUN)
+        print("Seedance 2.6 Full Saver (per-run):", SEEDANCE_26_SUPER_RUN)
+        print("Meta Muse Video 2 (30s Native Audio):", META_MUSE_VIDEO_2)
         print("HappyWan Special (10-45s):", HAPPYWAN_SPECIAL_SEC)
         print("PixVerse V7 Special (10-60s):", PIXVERSE_V7_SPECIAL)
         print("Kling 4.5 (10-45s):", KLING_45)

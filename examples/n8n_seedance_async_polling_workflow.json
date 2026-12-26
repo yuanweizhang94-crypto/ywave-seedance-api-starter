@@ -1,10 +1,10 @@
 {
-  "name": "YWave Seedance 2.5 / Wan 3.0 Async Video API Workflow (With Idempotency & Polling Loop)",
+  "name": "YWave Seedance 2.6 & Meta Muse Video 2 Async Video API Workflow (studio.imzyw.com Global Gateway)",
   "nodes": [
     {
       "parameters": {
         "method": "GET",
-        "url": "https://yw.ljvideo.cn/api/open/v1/models",
+        "url": "https://studio.imzyw.com/api/open/v1/models",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -24,7 +24,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://yw.ljvideo.cn/api/open/v1/videos/generations",
+        "url": "https://studio.imzyw.com/api/open/v1/videos/generations",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -65,7 +65,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "=https://yw.ljvideo.cn/api/open/v1/runs/{{ $('2. Submit Video Task (Idempotent)').item.json.data.id }}",
+        "url": "=https://studio.imzyw.com/api/open/v1/runs/{{ $('2. Submit Video Task (Idempotent)').item.json.data.id }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
